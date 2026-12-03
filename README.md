@@ -15,6 +15,7 @@ Data, coding rules and scripts for the AAAI-27 Bridge (Bench2Evidence) short pap
 - `analysis/grader_coding.py` — grader coding (separate verifier, judge type) across all adapters; hand check in
   `analysis/grader_handcheck.md`. Output: `analysis/out/grader_numbers.txt`.
 - `analysis/fig_overview.py` — Figure 1 (schematic of the four audit questions; numbers quoted from the outputs below). Output: `paper/fig_overview.pdf`.
+- `analysis/fig_equivalence.py` — Appendix Figure 3 (run-level 90% intervals, from `analysis/out/equivalence.csv`). Output: `paper/fig_equivalence.pdf`.
 - `analysis/figure.py` — Figure 2 (overlap-test pass probability with observed corpus gaps; VitaBench per-task parity) and the pass probabilities quoted in the paper. Run after `parity.py` and `vitabench_oracle.py`. Output: `paper/fig_parity.pdf`, `analysis/out/figure_numbers.txt`.
 - `analysis/citation_audit.md` — check of every reference against OpenAlex/CrossRef.
 - `analysis/number_trace.md` — every number in the paper mapped to its source line.
@@ -28,6 +29,7 @@ python3 analysis/vitabench_oracle.py
 python3 analysis/grader_coding.py
 python3 analysis/figure.py
 python3 analysis/fig_overview.py
+python3 analysis/fig_equivalence.py
 ```
 
 Python 3.9+, standard library only. Outputs regenerate byte-identically from the committed snapshots.

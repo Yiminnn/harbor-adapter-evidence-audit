@@ -289,6 +289,49 @@ def main():
     for n in (2, 3):
         print(f"[null] continuous scores, identical sides, n={n}/side: P(fail) = 2/C({2*n},{n}) = {2 / math.comb(2 * n, n):.3f}")
 
+    # Run-level equivalence (TOST) on success-proportion metrics. Rule, fixed before results were seen:
+    # include an eligible entry if its primary metric names a share of tasks solved (rate, accuracy, pass,
+    # resolved, success, EX, Opt@1) and not a graded score (F1, R2, reward, score, HOTA, points);
+    # runs <= 1 are fractions and are scaled to percentage points. Tolerances fixed at 2, 5 and 10 points.
+    # Unpaired and run-level: the record has no per-task outcomes. Hand check: analysis/out/equivalence.csv.
+    import re
+    from scipy import stats as sps
+    inc = re.compile(r"rate|accura|pass|resolv|success|\bEX\b|Opt@1", re.I)
+    exc = re.compile(r"F1|R2|reward|score|HOTA|points", re.I)
+    eq_rows = []
+    for e in elig:
+        if not inc.search(e['metric']) or exc.search(e['metric']):
+            continue
+        a, b = runs[(e['adapter'], e['entry'])]
+        k = 100 if max(a + b) <= 1 else 1
+        a, b = [x * k for x in a], [x * k for x in b]
+        d = st.mean(b) - st.mean(a)
+        va, vb = st.variance(a) / len(a), st.variance(b) / len(b)
+        se = math.sqrt(va + vb)
+        if se == 0:
+            eq_rows.append(dict(adapter=e['adapter'], entry=e['entry'], metric=e['metric'], n=f"{len(a)}x{len(b)}",
+                                diff=round(d, 2), half90=0.0, overlap=e['overlap']))
+            continue
+        df = (va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1))
+        eq_rows.append(dict(adapter=e['adapter'], entry=e['entry'], metric=e['metric'], n=f"{len(a)}x{len(b)}",
+                            diff=round(d, 2), half90=round(sps.t.ppf(0.95, df) * se, 2), overlap=e['overlap']))
+    with (OUT / "equivalence.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(eq_rows[0])); w.writeheader(); w.writerows(eq_rows)
+    pas = [r for r in eq_rows if r['overlap']]
+    deg = [r for r in pas if r['half90'] == 0]
+    nd = [r for r in pas if r['half90'] > 0]
+    hw = sorted(r['half90'] for r in nd)
+    print(f"[equiv] success-proportion entries: {len(eq_rows)} of {len(elig)} eligible; passing: {len(pas)}; "
+          f"zero run spread (excluded): {len(deg)}; analysed: {len(nd)} ({sum(r['n'] == '2x2' for r in nd)} at 2x2)")
+    print(f"[equiv] 90% CI half-width (points): median {st.median(hw):.1f}, IQR {hw[len(hw)//4]:.1f}-{hw[3*len(hw)//4]:.1f}, max {hw[-1]:.1f}")
+    for dl in (2, 5, 10):
+        ok = sum(abs(r['diff']) + r['half90'] < dl for r in nd)
+        print(f"[equiv] passes whose 90% CI lies within +-{dl} points: {ok}/{len(nd)}")
+    nd2 = [r for r in nd if r['adapter'] not in ("scicode", "webgen_bench")]  # partial-credit metrics removed
+    print("[equiv] without scicode/webgen_bench: " + ", ".join(f"+-{dl}: {sum(abs(r['diff']) + r['half90'] < dl for r in nd2)}/{len(nd2)}" for dl in (2, 5, 10)))
+    u = next(r for r in eq_rows if r['adapter'] == "usaco")
+    print(f"[equiv] usaco 90% interval: [{u['diff'] - u['half90']:.2f}, {u['diff'] + u['half90']:.2f}] (overlap={u['overlap']})")
+
 
 if __name__ == "__main__":
     main()

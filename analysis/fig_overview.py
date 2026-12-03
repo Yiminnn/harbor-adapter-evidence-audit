@@ -48,22 +48,22 @@ for i, (x, w, t, s) in enumerate(steps):
 bx = 3.55 + 0.90  # centre of the parity box
 ax.plot([bx, bx], [ty - 0.02, 1.395], color="#B5462E", lw=0.8)
 ax.plot([0.05, W - 0.05], [1.395, 1.395], color="#B5462E", lw=0.8)
-ax.text(W / 2, 1.395, "what a pass leaves open: four audit questions, answered on VitaBench",
+ax.text(W / 2, 1.395, "what a pass leaves open: four audit questions, with the corpus or VitaBench answer",
         ha="center", va="center", fontsize=7.0, color="#B5462E", weight="bold",
         bbox=dict(fc="white", ec="none", pad=1.5))
 
 cards = [
-    ("Can the agent write\nwhat is graded?", "forgeable", "in draft #76; closed in #100",
-     "the agent could supply the conversation\nthe judge scores; only 2 of 90 adapters\ndeclare a separate verifier",
+    ("Can the agent write\nwhat is graded?", "2 of 90", "adapters declare a separate verifier",
+     "VitaBench draft #76: the agent could\nsupply the conversation the judge scores;\n#100 token-gates it, grades separately",
      "before use: audit every path\nthe grader reads", "validity"),
     ("Which tasks have an\naccepted reference?", "303/400", "tasks have one",
-     "the other 97 are listed by ID with\nsuspected causes; agents still\nsolved 2 of them",
+     "the other 97 are listed by ID with\nsuspected causes; agents solved 2 of\nthe 5 that were in the parity subset",
      "before use: classify the 97; report\nfull and verified-subset scores", "validity"),
-    ("Is the LLM grader\nstable?", "8 of 25", "verdicts changed",
-     "when unchanged runs were re-judged;\na run that cancelled all four of its\nitems still passed",
+    ("Does the LLM judge repeat,\nand apply the service rule?", "8 of 25", "verdicts changed",
+     "when unchanged runs were re-judged;\nan original-harness run that cancelled\nall four of its items still passed",
      "pilot: owner sets the rule; people\nre-adjudicate a sample", "measurement"),
-    ("Could parity miss\na real gap?", r"$-$16.7 pts", "paired, yet it passes",
-     "Harbor minus original, per task;\n95% interval [$-$27.4, $-$5.9]; 5 tasks\nsolved only on the original, 0 on Harbor",
+    ("Could parity miss\na real gap?", r"$-$16.7 pts", "Harbor minus original, per task",
+     r"parity passes; 95% interval over tasks" "\n" r"[$-$27.4, $-$5.9]; whole-run $p$ = 0.30;" "\n" r"$-$8.3 without Harbor's 0/20 run",
      "pilot: set a tolerance; paired\nper-task equivalence test", "measurement"),
 ]
 hue = {"validity": ("#FBEDE8", "#B5462E"), "measurement": ("#EAF0F8", "#2F5F98")}

@@ -34,3 +34,10 @@
 [null] eligible entries sharing an identical run score across sides: 55; passes touching at one endpoint: 11
 [null] continuous scores, identical sides, n=2/side: P(fail) = 2/C(4,2) = 0.333
 [null] continuous scores, identical sides, n=3/side: P(fail) = 2/C(6,3) = 0.100
+[equiv] success-proportion entries: 67 of 93 eligible; passing: 66; zero run spread (excluded): 1; analysed: 65 (7 at 2x2)
+[equiv] 90% CI half-width (points): median 3.6, IQR 2.1-6.7, max 37.2
+[equiv] passes whose 90% CI lies within +-2 points: 6/65
+[equiv] passes whose 90% CI lies within +-5 points: 34/65
+[equiv] passes whose 90% CI lies within +-10 points: 57/65
+[equiv] without scicode/webgen_bench: +-2: 6/63, +-5: 32/63, +-10: 55/63
+[equiv] usaco 90% interval: [-1.20, 6.46] (overlap=False)

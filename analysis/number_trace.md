@@ -54,3 +54,13 @@ R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters
 | 7 more adapters describe a judge in README (17 - overlap with 13 = 20 - 13) | G |
 | solved on one side only 5 (original) vs 0 (Harbor), also 5-0 without Harbor run 1; "half the gap" = -8.3 vs -16.7 | V [paired] |
 | 9 of 20 VitaBench parity tasks never solved on either side; p=0.30 two-sided | analysis/out/vitabench_pertask.csv (rows 0,0); V [paired] permutation (|diff|) |
+
+## Added 2026-12-03 (overview figure, equivalence, appendix)
+| Paper number | Source |
+|---|---|
+| 65 passing share-of-tasks experiments with run spread; 67 of 93 included (66 passes); CompileBench excluded (zero spread); 7 at 2x2 | P [equiv]; analysis/out/equivalence.csv |
+| 90% interval within +-5: 34/65; +-2: 6/65; +-10: 57/65 (8 cannot exclude 10); median half-width 3.6 points; max 37.2 | P [equiv] |
+| Null-baseline mean 6.45 | P [null] |
+| 97 by first cause 19/15/10/6/5/4/3/2/1 + 32 (23+9) second pass | V first-category counts |
+| Per-task table (Appendix Table 3) | analysis/out/vitabench_pertask.csv |
+| Figure 1 cards: 2/90, 303/400, 97, 2, 8/25, -16.7 [-27.4,-5.9], -8.3, 5 vs 0, 92/93 | G, V, P (see rows above) |
