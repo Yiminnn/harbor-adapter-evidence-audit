@@ -28,3 +28,6 @@
 [power] n=3 per side, true diff=1 SD: P(ranges overlap)=0.74
 [power] n=3 per side, true diff=2 SD: P(ranges overlap)=0.38
 [power] n=3 per side, true diff=3 SD: P(ranges overlap)=0.11
+[power] n=6 per side, true diff=1 SD: P(ranges overlap)=0.96
+[power] n=6 per side, true diff=2 SD: P(ranges overlap)=0.71
+[power] n=6 per side, true diff=3 SD: P(ranges overlap)=0.29

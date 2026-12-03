@@ -1,0 +1,4 @@
+n=2: P(pass) at 1,2,3 SD = [np.float64(0.51), np.float64(0.22), np.float64(0.06)]
+n=3: P(pass) at 1,2,3 SD = [np.float64(0.74), np.float64(0.37), np.float64(0.11)]
+n=6: P(pass) at 1,2,3 SD = [np.float64(0.96), np.float64(0.72), np.float64(0.29)]
+coverage {'delivery': (81, 100), 'instore': (85, 100), 'ota': (80, 100), 'cross_domain': (57, 100)}

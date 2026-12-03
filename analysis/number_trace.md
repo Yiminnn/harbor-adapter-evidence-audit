@@ -20,6 +20,11 @@ R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters
 | 51 of 90 adapters with direct, >=2 runs, passing, >10% experiment | P [summary] |
 | 0.74 / 0.38 / 0.11 | P [power] (MC, 1e5 draws, seed 20261202) |
 | 1.22 SE = 1/sqrt(2/3) | arithmetic |
+| six runs: 0.96 / 0.71 / 0.29 | P [power] n=6 lines (MC, 1e5 draws, seed 20261202) |
+| three passing entries with zero pooled SE count as 0 | P [overlap] "passing entries with zero pooled SE" |
+| Figure 1a curves (n=2,3,6), 0.74 marker, "92/93 pass" | analysis/figure.py -> analysis/out/figure_numbers.txt (own MC, 1e5 draws/point; agrees with P [power] to +-0.01); 92/93 from P [overlap] |
+| Figure 1b 81/19, 85/15, 80/20, 57/43 | analysis/figure.py coverage() from data/raw tree.txt + upstream task-id tsv; = V coverage lines |
+| task 10807014 (cancellation run) | V extract_10807014.json |
 | median 0.49, 4 exceed 1.5, max 2.53 (of 92) | P [overlap] |
 | 2/90 separate verifier | G; Harbor PR #3712 merged 2026-10-19 ("Default separate verifier for new tasks") |
 | 13 / 17 / 20 LLM signals | G |

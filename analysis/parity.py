@@ -238,7 +238,7 @@ def main():
     # true difference d per-run SDs. (Not data; a property of the criterion.)
     import random
     rng = random.Random(20261202)
-    for n in (3,):
+    for n in (3, 6):
         for d in (1.0, 2.0, 3.0):
             k = 0
             for _ in range(100_000):
