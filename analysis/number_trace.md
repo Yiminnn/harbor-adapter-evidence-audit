@@ -64,3 +64,8 @@ R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters
 | 97 by first cause 19/15/10/6/5/4/3/2/1 + 32 (23+9) second pass | V first-category counts |
 | Per-task table (Appendix Table 3) | analysis/out/vitabench_pertask.csv |
 | Figure 1 cards: 2/90, 303/400, 97, 2, 8/25, -16.7 [-27.4,-5.9], -8.3, 5 vs 0, 92/93 | G, V, P (see rows above) |
+| Without scicode/webgen_bench: 6/63, 32/63, 55/63 | P [equiv] without scicode/webgen_bench |
+| USACO 90% interval [-1.2, +6.5] | P [equiv] usaco |
+| README LLM judge 17, of which 10 also pass a key (G2 or G3 = 20, G3-only 7) | G |
+| Whole-run permutation p = 0.30 | V [paired] |
+| 109 = Harbor-side comparisons (of 115) reporting both sizes | P [subset] |
