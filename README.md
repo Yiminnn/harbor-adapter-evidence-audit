@@ -2,7 +2,7 @@
 
 Data, coding rules and scripts for the AAAI-27 Bridge (Bench2Evidence) short paper
 *What Can a Ported Benchmark Score Support? An Evidence Audit of the Harbor Adapters*
-(Yimin Liu, Chi Zhang; The Ohio State University).
+(Yimin Liu, The Ohio State University; Chi Zhang, City University of New York).
 
 ## Contents
 
