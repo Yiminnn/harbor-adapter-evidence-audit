@@ -53,3 +53,4 @@ R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters
 | remaining gaps documented as sampling noise; step 3 lopsided split = systematic | S "Step complete when"; S debugging table step 3 |
 | 7 more adapters describe a judge in README (17 - overlap with 13 = 20 - 13) | G |
 | solved on one side only 5 (original) vs 0 (Harbor), also 5-0 without Harbor run 1; "half the gap" = -8.3 vs -16.7 | V [paired] |
+| 9 of 20 VitaBench parity tasks never solved on either side; p=0.30 two-sided | analysis/out/vitabench_pertask.csv (rows 0,0); V [paired] permutation (|diff|) |
