@@ -1,0 +1,34 @@
+# What Can a Ported Benchmark Score Support? — data and scripts
+
+Data, coding rules and scripts for the AAAI-27 Bridge (Bench2Evidence) short paper
+*What Can a Ported Benchmark Score Support? An Evidence Audit of the Harbor Adapters*
+(Yimin Liu, Chi Zhang; The Ohio State University).
+
+## Contents
+
+- `data/parity_summary.csv` — parity table of `harbor-framework/adapters` (main @ `1e2b71e`).
+- `data/raw/` — dated public snapshots the analysis reads; sources and revisions in `data/raw/MANIFEST.md`.
+  Re-fetch with `analysis/fetch_raw.sh` (needs `gh` and `curl`).
+- `analysis/parity.py` — corpus audit of 131 parity experiments (population, comparison type, run counts,
+  interval overlap, SEM check, task subset). Output: `analysis/out/parity_numbers.txt`, `parity_entries.csv`.
+- `analysis/vitabench_oracle.py` — VitaBench oracle coverage and parity. Output: `analysis/out/vitabench_numbers.txt`.
+- `analysis/grader_coding.py` — grader coding (separate verifier, judge type) across all adapters; hand check in
+  `analysis/grader_handcheck.md`. Output: `analysis/out/grader_numbers.txt`.
+- `analysis/number_trace.md` — every number in the paper mapped to its source line.
+
+## Reproduce
+
+```
+python3 analysis/parity.py
+python3 analysis/vitabench_oracle.py
+python3 analysis/grader_coding.py
+```
+
+Python 3.9+, standard library only. Outputs regenerate byte-identically from the committed snapshots.
+
+## License
+
+Scripts and coding notes: CC BY 4.0. Snapshots under `data/raw/` keep their upstream licenses
+(`harbor-framework/adapters` and `harbor-framework/harbor`: Apache-2.0).
+
+Contact: Yimin Liu, yiminliu.career@gmail.com

@@ -1,0 +1,27 @@
+tasks 400 oracle 303 uncovered 97
+per set oracle: {'ota': 80, 'instore': 85, 'delivery': 81, 'cross_domain': 57}
+listed ids: 97
+uncovered not listed: []
+listed but covered: []
+   15 uncovered | Gold order points at a store that is not in the task environment (cross_domain;
+  `environment.stores` is empty in 14 of them)
+   19 uncovered | Gold contradicts its own rubric or the environment
+    5 uncovered | Gold lacks an order the rubrics require
+    8 uncovered | Inventory or env data make a rubric impossible
+   10 uncovered | Environment clock already past the required delivery window
+    3 uncovered | Rubric not verifiable from any tool output
+    4 uncovered | Rubric text from another task / entity missing
+    2 uncovered | Env weather
+  contradicts the rubric
+    4 uncovered | Tool limits
+   23 uncovered | Found in a second per-task pass over the tasks not listed above
+    9 uncovered | More cases from that pass
+first-category counts: Counter({'Found in a second per-task pass over the tasks not listed above': 23, 'Gold contradicts its own rubric or the environment': 19, 'Gold order points at a store that is not in the task environment (cross_domain;\n  `environment.stores` is empty in 14 of them)': 15, 'Environment clock already past the required delivery window': 10, 'More cases from that pass': 9, 'Inventory or env data make a rubric impossible': 6, 'Gold lacks an order the rubrics require': 5, 'Rubric text from another task / entity missing': 4, 'Rubric not verifiable from any tool output': 3, 'Env weather\n  contradicts the rubric': 2, 'Tool limits': 1})
+parity tasks 20 of which uncovered 5 [('cross_domain', '10807014'), ('cross_domain', '10811010'), ('cross_domain', '10811015'), ('instore', '10826018'), ('instore', '10826302')]
+agent passes on uncovered parity tasks (side, run, id): [('harbor', 2, '10826302'), ('harbor', 3, '10826302'), ('original', 1, '10826302'), ('original', 2, '10807014'), ('original', 2, '10826302')]
+10807014 original trial 0: too_many_errors reward=0.0 rubrics met 0/0 cancel-tool-msgs=1
+10807014 original trial 1: agent_stop reward=1.0 rubrics met 17/17 cancel-tool-msgs=4
+10807014 original trial 2: agent_stop reward=0.0 rubrics met 8/17 cancel-tool-msgs=0
+re-judge disagreement 8/25=32%, Wilson 95% CI [17%, 52%]
+303 = 232 first run + 68 later revisions + 3 repeatedly judged: True
+parity SEM check: original 7.26 harbor 8.33

@@ -1,0 +1,30 @@
+[pop] adapter dirs=90 with parity file=90 entries=131 metric rows=309 (csv rows=309)
+[pop] Harbor Status values in CSV: Counter({'Merged': 309})
+[rows] largest adapter: pixiu 149/309 rows = 48%
+[rows] *_stderr or 'missing' metric rows: 55
+[label] entries total=131, declare parity_between=11
+[label] entries labelled harbor x terminal-bench in CSV: 21; of these labelled by notes substring: 10; recoded to original: 10 (['aa-lcr', 'abc-bench', 'contractbench', 'devopsgym', 'humanevalfix', 'medagentbench', 'scienceagentbench'])
+[label] CSV rows carrying a wrong TB label: 11
+[type] coded: Counter({'original': 103, 'tb_vs_original': 14, 'tb_adapter': 11, 'harbor_only': 2, 'leaderboard': 1})
+[runs] Harbor-side comparisons (original/tb_adapter/leaderboard): 115 entries, 88 adapters
+[runs] >=2 run values on both sides: 93/115; fewer on a side: 22 (14 adapters); src<2: 22, tgt<2: 14
+[runs] run-count dist (src,tgt) among eligible: [((3, 3), 74), ((2, 2), 7), ((5, 5), 5), ((4, 4), 3), ((6, 6), 2), ((8, 8), 1)]
+[chain] adapters whose only Harbor-side comparison is against a Terminal-Bench adapter: 10 ['aider_polyglot', 'algotune', 'autocodebench', 'codepde', 'deveval', 'livecodebench', 'quixbugs', 'replicationbench', 'sldbench', 'swesmith']
+[chain] adapters with no Harbor-side comparison: ['aime', 'swtbench']
+[runs] adapters with >=1 entry meeting >=2 runs/side: 79/88
+[overlap] adapters with >=1 passing entry: 78/88
+[overlap] range overlap: 92/93; non-overlap adapters: ['usaco']
+[overlap] among overlapping, gap in pooled-SEM units: median=0.49, >=1.5: 4, >=2: 2, max=2.53
+[overlap] VitaBench gap = 1.51 SE; overlapping entries with larger gap: 4/92
+[subset] entries with both sizes: 109; full-set parity: 66; median fraction=1.00; <=10%: 31
+[stats] source-side reported +- vs runs (87 entries): = SEM 86, = SD only 0, neither 1
+[stats] target-side reported +- vs runs (85 entries): = SEM 84, = SD only 0, neither 1
+[stats] entries with +- on both sides checkable: 82; both = SEM: 80
+[runs] ineligible comparison-side run counts: Counter({0: 16, 1: 6})
+[overlap] passing entries with zero pooled SE (gap set to 0): 3
+[P1-sens] all score metrics of eligible entries: 215; non-overlap: 4 in ['hle', 'pixiu', 'research-code-bench', 'usaco']
+[summary] adapters with >=1 of: no Harbor-side comparison, no experiment with >=2 runs/side, TB-only, all eligible parity on <=10% tasks, no passing experiment: 38/90; clean: 52
+[summary] adapters with one experiment that is direct (not via TB adapter), >=2 runs/side, passes, on >10% of tasks: 51/90
+[power] n=3 per side, true diff=1 SD: P(ranges overlap)=0.74
+[power] n=3 per side, true diff=2 SD: P(ranges overlap)=0.38
+[power] n=3 per side, true diff=3 SD: P(ranges overlap)=0.11

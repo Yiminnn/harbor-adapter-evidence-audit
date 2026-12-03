@@ -1,0 +1,30 @@
+{
+ "side": "harbor",
+ "trial": 1,
+ "n_tasks": 20,
+ "success_rate": 0.0,
+ "no_reward": [],
+ "rewards": {
+  "vita-cross-10807014": 0.0,
+  "vita-cross-10808007": 0.0,
+  "vita-cross-10811010": 0.0,
+  "vita-cross-10811015": 0.0,
+  "vita-cross-a0805002": 0.0,
+  "vita-delivery-80715001": 0.0,
+  "vita-delivery-90721002": 0.0,
+  "vita-delivery-d0716001": 0.0,
+  "vita-delivery-e0716001": 0.0,
+  "vita-delivery-e0721004": 0.0,
+  "vita-instore-10826018": 0.0,
+  "vita-instore-10826030": 0.0,
+  "vita-instore-10826073": 0.0,
+  "vita-instore-10826302": 0.0,
+  "vita-instore-10826306": 0.0,
+  "vita-ota-70807003": 0.0,
+  "vita-ota-70807006": 0.0,
+  "vita-ota-70807007": 0.0,
+  "vita-ota-70812008": 0.0,
+  "vita-ota-d0807003": 0.0
+ },
+ "note": "vita-cross-10807014 taken from parity-harbor-run1-retry (the original trial had no reward)"
+}

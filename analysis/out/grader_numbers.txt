@@ -1,0 +1,5 @@
+adapters=90 separate_verifier=2 ['contractbench', 'programbench']
+verifier gets an LLM API key=13
+llm: ['aa-lcr', 'agentpersonabench', 'bixbench', 'clbench', 'financeagent', 'gaia2', 'hle', 'kramabench', 'omnimath', 'scienceagentbench', 'seal0', 'simpleqa', 'webgen_bench']
+G3 README mentions LLM judge=17; G2 or G3=20; G3 only=['ace-bench', 'crmarena', 'deepsynth', 'ineqmath', 'strongreject', 'theagentcompany', 'widesearch']; G2 only=['kramabench', 'seal0', 'webgen_bench']
+hand-check sample: ['crustbench', 'swebench_multilingual', 'gso', 'abc-bench', 'codepde', 'refav', 'evoeval', 'scicode', 'gpqa-diamond', 'qcircuitbench']
