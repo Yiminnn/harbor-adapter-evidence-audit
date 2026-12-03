@@ -28,7 +28,7 @@ Python 3.9+, standard library only. Outputs regenerate byte-identically from the
 
 ## License
 
-Scripts and coding notes: CC BY 4.0. Snapshots under `data/raw/` keep their upstream licenses
-(`harbor-framework/adapters` and `harbor-framework/harbor`: Apache-2.0).
+Scripts and notes in `analysis/`: MIT (see `LICENSE`). Upstream material under `data/raw/` keeps its original terms
+(`harbor-framework/adapters`, `harbor-framework/harbor`: Apache-2.0; `meituan-longcat/vitabench`: MIT).
 
 Contact: Yimin Liu, yiminliu.career@gmail.com
