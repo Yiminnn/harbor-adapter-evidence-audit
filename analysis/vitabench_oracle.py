@@ -143,3 +143,6 @@ if __name__ == "__main__":
     so = [t for t in tids if any(r[t] for r in orig) and not any(r[t] for r in harb)]
     sh = [t for t in tids if any(r[t] for r in harb) and not any(r[t] for r in orig)]
     print(f"[paired] solved only on original: {len(so)} {so}; only on Harbor: {len(sh)} {sh}")
+    sh2 = [t for t in tids if any(r[t] for r in orig) and not any(r[t] for r in harb[1:])]
+    print(f"[paired] without Harbor run 1: solved only on original: {len(sh2)}; only on Harbor: "
+          f"{sum(1 for t in tids if any(r[t] for r in harb[1:]) and not any(r[t] for r in orig))}")

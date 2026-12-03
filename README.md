@@ -21,6 +21,7 @@ Data, coding rules and scripts for the AAAI-27 Bridge (Bench2Evidence) short pap
 ## Reproduce
 
 ```
+# requires python3 with numpy, scipy, matplotlib
 python3 analysis/parity.py
 python3 analysis/vitabench_oracle.py
 python3 analysis/grader_coding.py

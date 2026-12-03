@@ -1,5 +1,5 @@
 tasks 400 oracle 303 uncovered 97
-per set oracle: {'ota': 80, 'cross_domain': 57, 'instore': 85, 'delivery': 81}
+per set oracle: {'ota': 80, 'instore': 85, 'delivery': 81, 'cross_domain': 57}
 listed ids: 97
 uncovered not listed: []
 listed but covered: []
@@ -29,3 +29,4 @@ parity SEM check: original 7.26 harbor 8.33
 [paired] without Harbor run 1 (0/20): mean diff -8.3 pts, 95% t CI [-20.9, +4.2]; tasks original higher 7, Harbor higher 3, equal 10
 [paired] run scores [20.0, 45.0, 35.0, 0.0, 25.0, 25.0]; exact run-label permutation p = 6/20 = 0.30
 [paired] solved only on original: 5 ['10807014', '10808007', '70807006', 'A0805002', 'D0807003']; only on Harbor: 0 []
+[paired] without Harbor run 1: solved only on original: 5; only on Harbor: 0

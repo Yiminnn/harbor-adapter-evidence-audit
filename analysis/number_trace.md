@@ -1,4 +1,4 @@
-# Number trace for paper/main.tex (round 4, 2026-12-03; run-array parser accepts "58.3%" strings)
+# Number trace for paper/main.tex (2026-12-03; run-array parser accepts "58.3%" strings)
 
 F = analysis/out/figure_numbers.txt, P = analysis/out/parity_numbers.txt, V = analysis/out/vitabench_numbers.txt, G = analysis/out/grader_numbers.txt,
 R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters_2026-12-02/docs/adapters.mdx.
@@ -9,7 +9,7 @@ R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters
 | PIXIU 149 of 309 rows; one experiment | P [rows]; src/pixiu/parity_experiment.json (1 entry, 149 metrics) |
 | 215 score metrics, 4 fail overlap | P [P1-sens] |
 | 11 of 131 declare comparison type | P [label] |
-| 10 experiments / 11 rows mislabeled (2 = original in native TB harness: abc-bench, devopsgym); "medagentbench", "/testbed" | P [label]; analysis/parity.py TB_INFERRED_RECODE; scripts/generate_parity_summary.py `_infer_parity_between` |
+| 10 experiments / 11 rows mislabeled (4 experiments in 2 adapters = original in native TB harness: abc-bench x1, devopsgym x3); "medagentbench", "/testbed" | P [label]; analysis/parity.py TB_INFERRED_RECODE; scripts/generate_parity_summary.py `_infer_parity_between` |
 | 115 (88 adapters), 14 TB-vs-original, 2 Harbor-only | P [type], [runs] |
 | 93 (79 adapters) with >=2 runs both sides; 74 at 3x3 | P [runs] |
 | 92 pass (78 adapters); USACO fails: runs 39.5/40.5/41.0 vs 45.7/42.1/41.1, gap 2.63 pts (means from runs) | P [overlap] |
@@ -52,4 +52,4 @@ R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters
 | 25 re-judged tasks, selection unspecified | R (no selection rule stated) |
 | remaining gaps documented as sampling noise; step 3 lopsided split = systematic | S "Step complete when"; S debugging table step 3 |
 | 7 more adapters describe a judge in README (17 - overlap with 13 = 20 - 13) | G |
-| solved on one side only 5 (original) vs 0 (Harbor) | V [paired] solved only |
+| solved on one side only 5 (original) vs 0 (Harbor), also 5-0 without Harbor run 1; "half the gap" = -8.3 vs -16.7 | V [paired] |
