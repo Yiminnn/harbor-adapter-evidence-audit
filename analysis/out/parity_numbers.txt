@@ -25,9 +25,12 @@
 [P1-sens] all score metrics of eligible entries: 215; non-overlap: 4 in ['hle', 'pixiu', 'research-code-bench', 'usaco']
 [summary] adapters with >=1 of: no Harbor-side comparison, no experiment with >=2 runs/side, TB-only, all eligible parity on <=10% tasks, no passing experiment: 38/90; clean: 52
 [summary] adapters with one experiment that is direct (not via TB adapter), >=2 runs/side, passes, on >10% of tasks: 51/90
-[power] n=3 per side, true diff=1 SD: P(ranges overlap)=0.74
-[power] n=3 per side, true diff=2 SD: P(ranges overlap)=0.38
-[power] n=3 per side, true diff=3 SD: P(ranges overlap)=0.11
-[power] n=6 per side, true diff=1 SD: P(ranges overlap)=0.96
-[power] n=6 per side, true diff=2 SD: P(ranges overlap)=0.71
-[power] n=6 per side, true diff=3 SD: P(ranges overlap)=0.29
+[label] recoded entries by trigger: terminal-only ['aa-lcr', 'devopsgym', 'devopsgym', 'devopsgym', 'humanevalfix', 'humanevalfix']; tb-only ['contractbench', 'medagentbench', 'scienceagentbench']; both ['abc-bench']
+[summary] same, original harness only (no leaderboard): 51/90
+[overlap] usaco gap = 1.80 SE (overlap=False); mean gap from runs = 2.63
+[overlap] largest passing gap: agentpersonabench 2.53 SE
+[rug] 3x3 eligible entries: 74; with nonzero spread written: 71
+[null] exact relabelling: expected failures among 93 = 6.45; observed 1; P(<=1) = 0.008; entries that cannot fail = 37
+[null] eligible entries sharing an identical run score across sides: 55; passes touching at one endpoint: 11
+[null] continuous scores, identical sides, n=2/side: P(fail) = 2/C(4,2) = 0.333
+[null] continuous scores, identical sides, n=3/side: P(fail) = 2/C(6,3) = 0.100

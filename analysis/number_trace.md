@@ -1,6 +1,6 @@
-# Number trace for paper/main.tex (final check 2026-12-03; run-array parser accepts "58.3%" strings)
+# Number trace for paper/main.tex (round 4, 2026-12-03; run-array parser accepts "58.3%" strings)
 
-P = analysis/out/parity_numbers.txt, V = analysis/out/vitabench_numbers.txt, G = analysis/out/grader_numbers.txt,
+F = analysis/out/figure_numbers.txt, P = analysis/out/parity_numbers.txt, V = analysis/out/vitabench_numbers.txt, G = analysis/out/grader_numbers.txt,
 R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters_2026-12-02/docs/adapters.mdx.
 
 | Paper number | Source |
@@ -18,15 +18,10 @@ R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters
 | 31 of 109 at <=10%; 66 full | P [subset] |
 | 10 adapters TB-only | P [chain] |
 | 51 of 90 adapters with direct, >=2 runs, passing, >10% experiment | P [summary] |
-| 0.74 / 0.38 / 0.11 | P [power] (MC, 1e5 draws, seed 20261202) |
 | 1.22 SE = 1/sqrt(2/3) | arithmetic |
-| six runs: 0.96 / 0.71 / 0.29 | P [power] n=6 lines (MC, 1e5 draws, seed 20261202) |
 | three passing entries with zero pooled SE count as 0 | P [overlap] "passing entries with zero pooled SE" |
-| Figure 1a curves (n=2,3,6), 0.74 marker, "92/93 pass" | analysis/figure.py -> analysis/out/figure_numbers.txt (own MC, 1e5 draws/point; agrees with P [power] to +-0.01); 92/93 from P [overlap] |
-| Figure 1b 81/19, 85/15, 80/20, 57/43 | analysis/figure.py coverage() from data/raw tree.txt + upstream task-id tsv; = V coverage lines |
 | task 10807014 (cancellation run) | V extract_10807014.json |
 | median 0.49, 4 exceed 1.5, max 2.53 (of 92) | P [overlap] |
-| 2/90 separate verifier | G; Harbor PR #3712 merged 2026-10-19 ("Default separate verifier for new tasks") |
 | 13 / 17 / 20 LLM signals | G |
 | 15 positives confirmed, 10 random negatives | analysis/grader_handcheck.md |
 | VitaBench 400 tasks, 100 each; up to 66 tools | R lines 9-21; upstream task ids tsv |
@@ -42,3 +37,19 @@ R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters
 | spec: oracle 100%, exclude unfixable; >=2 runs + range overlap; per-task overlap analysis | S "Broken oracles", Step 3 complete-when, "Matching criterion", debug playbook step 3 |
 | #76 channel (no credential, pre-start load, /logs/agent fallback, verifier in agent container: #76 task.toml has no environment_mode -> Harbor default shared) | data/raw/vitabench_pr76_5f2c84c/{environment/runtime-server/server.py:173-189,531-545; tests/evaluate.py:131-145; tests/test.sh} |
 | #100 token gate, sidecar-only, separate verifier (task-template/task.toml `environment_mode = "separate"`; tests/evaluate.py reads /var/lib/vita/state.json) | R lines 55-60, 68-85, 288-291, 418-423; PR #100 body |
+| 2/90 separate verifier; "task scaffolding now defaults to one" | G; data/raw/harbor_2026-12-02/CHANGELOG.md:71 (`harbor tasks init` defaults to separate verification; existing tasks unchanged) |
+| "terminal" or "tb"; 3 of the 10 recoded fire on "tb" only, 6 on "terminal" only, 1 both | P [label] recoded entries by trigger; generator line 150 |
+| identical sides fail 0.10 (n=3), 0.33 (n=2) = 2/C(2n,n) | P [null]; F (quadrature, asserted equal) |
+| 0.74 / 0.38 / 0.11 (n=3); 0.96 / 0.71 / 0.29 (n=6); Fig 1a curves, 0.90 and 0.74 markers | F (numerical integration, deterministic) |
+| t3 runs 0.59; SD ratio 2 0.71 (n=3, 1 SD) | F robustness lines (MC, 2e5 draws, seed 20261202) |
+| agentpersonabench 2.53 SE pass; USACO 1.80 SE fail; 0.1 pts between endpoints | P [overlap] largest passing gap / usaco gap |
+| expected failures under exchange 6.5; P(<=1)=0.008; 37 cannot fail; 55 share a score | P [null] |
+| 51 adapters direct (original harness only), >=2 runs, pass, >10% | P [summary] "original harness only" |
+| Fig 1a rug: 71 three-run experiments with nonzero spread; VitaBench 1.23 SD | analysis/out/gaps_3x3.csv; F rug line |
+| paired -16.7 [-27.4, -5.9], 8/0/12; without Harbor run 1 -8.3 [-20.9, +4.2], 7/3/10; exchange p=0.30 | V [paired]; analysis/out/vitabench_pertask.csv (Fig 1b) |
+| Harbor run 1 0/20 | data/raw/vitabench_hf_parity_results/result_harbor_trial1.json |
+| cancellation run on original harness, four items (orders and bookings) | V 10807014 trial 1 (= original run 2); extract_10807014.json judge text |
+| 25 re-judged tasks, selection unspecified | R (no selection rule stated) |
+| remaining gaps documented as sampling noise; step 3 lopsided split = systematic | S "Step complete when"; S debugging table step 3 |
+| 7 more adapters describe a judge in README (17 - overlap with 13 = 20 - 13) | G |
+| solved on one side only 5 (original) vs 0 (Harbor) | V [paired] solved only |

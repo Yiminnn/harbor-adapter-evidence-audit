@@ -14,7 +14,7 @@ Data, coding rules and scripts for the AAAI-27 Bridge (Bench2Evidence) short pap
 - `analysis/vitabench_oracle.py` — VitaBench oracle coverage and parity. Output: `analysis/out/vitabench_numbers.txt`.
 - `analysis/grader_coding.py` — grader coding (separate verifier, judge type) across all adapters; hand check in
   `analysis/grader_handcheck.md`. Output: `analysis/out/grader_numbers.txt`.
-- `analysis/figure.py` — Figure 1 (overlap-test pass probability; VitaBench reference coverage). Output: `paper/fig_parity.pdf`, `analysis/out/figure_numbers.txt`.
+- `analysis/figure.py` — Figure 1 (overlap-test pass probability with observed corpus gaps; VitaBench per-task parity) and the pass probabilities quoted in the paper. Run after `parity.py` and `vitabench_oracle.py`. Output: `paper/fig_parity.pdf`, `analysis/out/figure_numbers.txt`.
 - `analysis/citation_audit.md` — check of every reference against OpenAlex/CrossRef.
 - `analysis/number_trace.md` — every number in the paper mapped to its source line.
 

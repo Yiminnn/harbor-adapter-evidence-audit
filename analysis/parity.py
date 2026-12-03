@@ -86,6 +86,7 @@ def coded_type(adapter, declared, label, tb_key, by_notes):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows, entries = [], []
+    runs = {}  # (adapter, entry) -> (comparison-side runs, Harbor-side runs)
     adapters = sorted(p for p in (SNAP / "src").iterdir() if p.is_dir())
     with_parity = [p for p in adapters if (p / "parity_experiment.json").exists()]
     for p in with_parity:
@@ -111,7 +112,10 @@ def main():
                 n_src=len(s_runs), n_tgt=len(t_runs),
                 parity_size=e.get("parity_benchmark_size"), adapted_size=e.get("adapted_benchmark_size"),
                 reported_src=prim.get(s_key, ""), reported_tgt=prim.get(t_key, ""),
+                notes_terminal="terminal" in (e.get("notes") or "").lower(),
+                notes_tb="tb" in (e.get("notes") or "").lower(),
             )
+            runs[(p.name, ei)] = (s_runs, t_runs)
             if len(s_runs) >= 2 and len(t_runs) >= 2:
                 ms_, mt_ = st.mean(s_runs), st.mean(t_runs)
                 ss, stt = sem(s_runs), sem(t_runs)
@@ -234,18 +238,56 @@ def main():
               and e.get('parity_size') and e.get('adapted_size') and int(e['parity_size']) > 0.1 * int(e['adapted_size'])}
     print(f"[summary] adapters with one experiment that is direct (not via TB adapter), >=2 runs/side, passes, on >10% of tasks: {len(strong)}/90")
 
-    # How permissive is the range-overlap criterion? Monte Carlo with normal runs, n per side,
-    # true difference d per-run SDs. (Not data; a property of the criterion.)
-    import random
-    rng = random.Random(20261202)
-    for n in (3, 6):
-        for d in (1.0, 2.0, 3.0):
-            k = 0
-            for _ in range(100_000):
-                a = [rng.gauss(0, 1) for _ in range(n)]
-                b = [rng.gauss(d, 1) for _ in range(n)]
-                k += max(a) >= min(b) and max(b) >= min(a)
-            print(f"[power] n={n} per side, true diff={d:.0f} SD: P(ranges overlap)={k/100_000:.2f}")
+    # Which substring fired for the 10 recoded entries (generator: "terminal" in notes or "tb" in notes)
+    print(f"[label] recoded entries by trigger: terminal-only {sorted(e['adapter'] for e in wrong if e['notes_terminal'] and not e['notes_tb'])}; "
+          f"tb-only {sorted(e['adapter'] for e in wrong if e['notes_tb'] and not e['notes_terminal'])}; "
+          f"both {sorted(e['adapter'] for e in wrong if e['notes_tb'] and e['notes_terminal'])}")
+    strong_orig = {e['adapter'] for e in ov if e['coded_type'] == 'original'
+                   and e.get('parity_size') and e.get('adapted_size') and int(e['parity_size']) > 0.1 * int(e['adapted_size'])}
+    print(f"[summary] same, original harness only (no leaderboard): {len(strong_orig)}/90")
+
+    # Gaps of passing/failing entries; USACO
+    for e in elig:
+        if e['adapter'] == 'usaco':
+            print(f"[overlap] usaco gap = {e['gap_se']:.2f} SE (overlap={e['overlap']}); "
+                  f"mean gap from runs = {abs(st.mean(runs[('usaco', e['entry'])][0]) - st.mean(runs[('usaco', e['entry'])][1])):.2f}")
+    top = max(ov, key=lambda e: e['gap_se'])
+    print(f"[overlap] largest passing gap: {top['adapter']} {top['gap_se']:.2f} SE")
+
+    # Observed gaps of 3x3 experiments in units of the pooled run SD (for the Figure 1a rug)
+    with (OUT / "gaps_3x3.csv").open("w", newline="") as f:
+        w = csv.writer(f); w.writerow(["adapter", "entry", "gap_sd", "overlap"])
+        k = 0
+        for e in elig:
+            a, b = runs[(e['adapter'], e['entry'])]
+            if len(a) == 3 and len(b) == 3:
+                sd = math.sqrt((st.variance(a) + st.variance(b)) / 2)
+                if sd > 0:
+                    w.writerow([e['adapter'], e['entry'], f"{abs(st.mean(a) - st.mean(b)) / sd:.4f}", e['overlap']]); k += 1
+    print(f"[rug] 3x3 eligible entries: {sum(1 for e in elig if e['n_src'] == 3 and e['n_tgt'] == 3)}; with nonzero spread written: {k}")
+
+    # No-difference baseline: exact relabelling of each eligible entry's pooled runs.
+    # P(fail) = share of the C(na+nb, na) splits of the pooled runs whose ranges do not overlap (ties count as overlap).
+    from itertools import combinations
+    pf = []
+    for e in elig:
+        a, b = runs[(e['adapter'], e['entry'])]
+        pool = a + b; na = len(a); f = n = 0
+        for idx in combinations(range(len(pool)), na):
+            x = [pool[i] for i in idx]; y = [pool[i] for i in range(len(pool)) if i not in idx]
+            n += 1; f += not (max(x) >= min(y) and max(y) >= min(x))
+        pf.append(f / n)
+    dist = [1.0]  # Poisson-binomial distribution of the number of failures
+    for q in pf:
+        dist = [(dist[k] if k < len(dist) else 0) * (1 - q) + (dist[k - 1] * q if k else 0) for k in range(len(dist) + 1)]
+    print(f"[null] exact relabelling: expected failures among {len(elig)} = {sum(pf):.2f}; observed "
+          f"{sum(1 for e in elig if not e['overlap'])}; P(<=1) = {dist[0] + dist[1]:.3f}; entries that cannot fail = {sum(q == 0 for q in pf)}")
+    share = sum(1 for e in elig if set(runs[(e['adapter'], e['entry'])][0]) & set(runs[(e['adapter'], e['entry'])][1]))
+    touch = sum(1 for e in ov if max(runs[(e['adapter'], e['entry'])][0]) == min(runs[(e['adapter'], e['entry'])][1])
+                or max(runs[(e['adapter'], e['entry'])][1]) == min(runs[(e['adapter'], e['entry'])][0]))
+    print(f"[null] eligible entries sharing an identical run score across sides: {share}; passes touching at one endpoint: {touch}")
+    for n in (2, 3):
+        print(f"[null] continuous scores, identical sides, n={n}/side: P(fail) = 2/C({2*n},{n}) = {2 / math.comb(2 * n, n):.3f}")
 
 
 if __name__ == "__main__":

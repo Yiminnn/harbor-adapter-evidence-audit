@@ -20,4 +20,17 @@ Each entry checked against OpenAlex (`api.openalex.org/works/doi:10.48550/arXiv.
 | miller2024errorbars | arXiv:2411.00640, 2024, Evan Miller; OpenAlex lists arXiv only | none |
 | bench2evidence | bench-to-evidence.github.io (snapshot data/raw/bridge_site_2026-12-02.html) | none |
 
-No fabricated fields found; no entries added.
+No fabricated fields found.
+
+## Round 4 additions (2026-12-03)
+Suggested related works were treated as unverified leads; only these three were added after API checks
+(validator after: 14 entries, 14 cited, 0 errors, same 2 page warnings).
+
+| Key | Verified record | Used for |
+|---|---|---|
+| yao2026harnessbench | OpenAlex doi:10.48550/arXiv.2605.27922, "Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows", 2026, 13 authors (first six listed + others); abstract: substantial variation across model-harness pairings | harness moves agent scores |
+| verma2026agentjudgebench | OpenAlex doi:10.18653/2026.emnlp-main.659, EMNLP 2026, pp. 15171-15201, 4 authors; abstract: judge alignment degrades with task difficulty | LLM judges of agentic tool calls lose agreement on harder tasks |
+| lakens2017equivalence | CrossRef 10.1177/1948550617697177, Soc. Psychol. Personal. Sci. 8(4):355-362, 2017, Lakens | equivalence test (TOST) |
+
+Not added: Claw-SWE-Bench (exists, arXiv:2606.12344, overlaps Harness-Bench), REFLECT (arXiv:2605.19196, research-agent judges, off-topic for tool calls), Autorubric (arXiv:2603.00077), "reuben" (not located).
+Bib fix: ICLR notes wrapped as `{arXiv}` so the style no longer prints "ArXiv".

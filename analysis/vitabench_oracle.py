@@ -105,3 +105,41 @@ if __name__ == "__main__":
     print("303 = 232 first run + 68 later revisions + 3 repeatedly judged:", 232 + 68 + 3 == 303)
     print("parity SEM check: original", round(__import__('statistics').stdev([20, 45, 35]) / 3 ** .5, 2),
           "harbor", round(__import__('statistics').stdev([0, 25, 25]) / 3 ** .5, 2))
+
+    # Paired per-task comparison (Harbor - original), from the HF per-run reward tables.
+    import json as _j
+    import statistics as _st
+    from itertools import combinations as _comb
+    from scipy import stats as _ss
+    R = RAW / "vitabench_hf_parity_results"
+    def _runs(side):
+        out = []
+        for t in (1, 2, 3):
+            rw = _j.loads((R / f"result_{side}_trial{t}.json").read_text())["rewards"]
+            out.append({k.split("-")[-1].upper(): v for k, v in rw.items()})  # Harbor ids are lowercased
+        return out
+    orig, harb = _runs("original"), _runs("harbor")
+    tids = sorted(orig[0]); assert all(sorted(r) == tids for r in orig + harb) and len(tids) == 20
+    def _paired(hruns, label):
+        d = [100 * (_st.mean(r[t] for r in hruns) - _st.mean(r[t] for r in orig)) for t in tids]
+        m, se = _st.mean(d), _st.stdev(d) / len(d) ** 0.5
+        q = _ss.t.ppf(0.975, len(d) - 1)
+        print(f"[paired] {label}: mean diff {m:+.1f} pts, 95% t CI [{m - q*se:+.1f}, {m + q*se:+.1f}]; "
+              f"tasks original higher {sum(x < 0 for x in d)}, Harbor higher {sum(x > 0 for x in d)}, equal {sum(x == 0 for x in d)}")
+    _paired(harb, "all 3 Harbor runs")
+    _paired(harb[1:], "without Harbor run 1 (0/20)")
+    scores = [100 * _st.mean(r.values()) for r in orig + harb]
+    obs = abs(_st.mean(scores[:3]) - _st.mean(scores[3:]))
+    perm = [abs(_st.mean([scores[i] for i in c]) - _st.mean([scores[i] for i in range(6) if i not in c]))
+            for c in _comb(range(6), 3)]
+    print(f"[paired] run scores {scores}; exact run-label permutation p = {sum(x >= obs - 1e-9 for x in perm)}/{len(perm)} "
+          f"= {sum(x >= obs - 1e-9 for x in perm) / len(perm):.2f}")
+    # per-task counts for Figure 1b: successes out of 3 per side
+    with (RAW.parent.parent / "analysis" / "out" / "vitabench_pertask.csv").open("w") as f:
+        f.write("task,original_successes,harbor_successes\n")
+        for t in tids:
+            f.write(f"{t},{int(sum(r[t] for r in orig))},{int(sum(r[t] for r in harb))}\n")
+    # Harbor debugging step 3: tasks resolved (at least once in 3 runs) on one side only
+    so = [t for t in tids if any(r[t] for r in orig) and not any(r[t] for r in harb)]
+    sh = [t for t in tids if any(r[t] for r in harb) and not any(r[t] for r in orig)]
+    print(f"[paired] solved only on original: {len(so)} {so}; only on Harbor: {len(sh)} {sh}")
