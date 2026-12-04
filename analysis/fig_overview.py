@@ -63,7 +63,7 @@ cards = [
      "pilot: owner sets the rule; people\nre-adjudicate a sample", "measurement"),
     ("Could parity miss\na real gap?", r"$-$16.7 pts", "Harbor minus original, per task",
      r"95% interval over tasks, runs fixed:" "\n" r"[$-$27.4, $-$5.9]; whole-run $p$ = 0.30;" "\n" r"5$-$0 split: 2 of 20 exchanges, the minimum",
-     "pilot: set a tolerance; paired\nper-task equivalence test", "measurement"),
+     "before use: set a tolerance; paired\nper-task equivalence test", "measurement"),
 ]
 hue = {"validity": ("#FBEDE8", "#B5462E"), "measurement": ("#EAF0F8", "#2F5F98")}
 cw, gap, cy, ch = 1.6675, 0.07, 0.03, 1.27
