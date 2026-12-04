@@ -154,4 +154,10 @@ if __name__ == "__main__":
     splits = [_split([runs6[i] for i in c], [runs6[i] for i in range(6) if i not in c]) for c in _comb(range(6), 3)]
     ext = sum(1 for x, y in splits if max(x, y) - min(x, y) >= 5 and min(x, y) == 0)
     print(f"[paired] whole-run exchanges giving a one-sided split at least 5-0: {ext}/{len(splits)}; all splits {sorted(splits)}")
+    # leave-one-run-out sensitivity of the mean gap, and the 90% task half-width (TOST scale)
+    loo = [_st.mean(scores[3:][:j] + scores[3:][j+1:] if i >= 3 else scores[3:]) - _st.mean(scores[:3][:i] + scores[:3][i+1:] if i < 3 else scores[:3])
+           for i in range(6) for j in [i - 3]]
+    print(f"[paired] leave-one-run-out gap (Harbor minus original): {[round(x, 1) for x in loo]}; range [{min(loo):+.1f}, {max(loo):+.1f}]")
+    d = [100 * (_st.mean(r[t] for r in harb) - _st.mean(r[t] for r in orig)) for t in tids]
+    print(f"[paired] 90% task t half-width: {_ss.t.ppf(0.95, 19) * _st.stdev(d) / 20 ** 0.5:.1f} pts")
 

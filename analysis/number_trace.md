@@ -75,3 +75,8 @@ R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters
 | r6: VitaBench task interval about +-11 points wide | (-5.9 - -27.4)/2 = 10.75 from V [paired] |
 | r6: Harbor too_many_errors 12 vs 7 | data/raw/vitabench_pr100_258d118/README.md:268-270 |
 | r6: one accepted in-store reference passed once in 13 attempts (task 10826134) | data/raw/vitabench_pr100_258d118/README.md:317-318 |
+| r7: leave-one-run-out gaps −23.3 to −8.3 | V [paired] leave-one-run-out gap line |
+| r7: 90% task half-width 8.9 | V [paired] 90% task t half-width line |
+| r7: 16 of Harbor run-1 trials completed normally | adapter README parity notes (lines 262–267) |
+| r7: 89 of 93 pass on every score metric (4 failing metrics, 4 distinct experiments) | P parity_numbers.txt metric-level failures |
+| r7: 2/20 = observed 5–0 + mirror 0–5 (minimum attainable) | V [paired] whole-run exchanges line, all splits list |

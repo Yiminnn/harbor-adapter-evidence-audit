@@ -52,17 +52,17 @@ ax.text(W / 2, 1.395, "what a pass leaves open: four audit questions, with the c
         bbox=dict(fc="white", ec="none", pad=1.5))
 
 cards = [
-    ("Can the agent write\nwhat is graded?", "2 of 90", "declare a separate verifier; rest: audit",
+    ("Can the agent write\nwhat is graded?", "2 of 90", "declare a separate verifier",
      "VitaBench draft #76: the agent could\nsupply the conversation the judge scores;\n#100 token-gates it, grades separately",
      "before use: audit every path\nthe grader reads", "validity"),
-    ("Which tasks have an\naccepted reference?", "303/400", "tasks have one",
+    ("Which tasks have an\naccepted reference?", "303/400", "accepted at least once",
      "the other 97 are listed by ID with\nsuspected causes; agents solved 2 of\nthe 5 that were in the parity subset",
      "before use: classify the 97; report\nfull and verified-subset scores", "validity"),
     ("Does the LLM judge repeat,\nand apply the service rule?", "8 of 25", "verdicts changed",
      "when unchanged reference trajectories\nwere re-judged; an original-harness trial\nthat cancelled all four items still passed",
      "pilot: owner sets the rule; people\nre-adjudicate a sample", "measurement"),
     ("Could parity miss\na real gap?", r"$-$16.7 pts", "Harbor minus original, per task",
-     r"95% interval over tasks, runs fixed:" "\n" r"[$-$27.4, $-$5.9]; whole-run $p$ = 0.30;" "\n" r"5$-$0 split in 2 of 20 run exchanges",
+     r"95% interval over tasks, runs fixed:" "\n" r"[$-$27.4, $-$5.9]; whole-run $p$ = 0.30;" "\n" r"5$-$0 split: 2 of 20 exchanges, the minimum",
      "pilot: set a tolerance; paired\nper-task equivalence test", "measurement"),
 ]
 hue = {"validity": ("#FBEDE8", "#B5462E"), "measurement": ("#EAF0F8", "#2F5F98")}

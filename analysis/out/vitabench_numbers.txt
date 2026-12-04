@@ -1,5 +1,5 @@
 tasks 400 oracle 303 uncovered 97
-per set oracle: {'ota': 80, 'instore': 85, 'delivery': 81, 'cross_domain': 57}
+per set oracle: {'delivery': 81, 'cross_domain': 57, 'instore': 85, 'ota': 80}
 listed ids: 97
 uncovered not listed: []
 listed but covered: []
@@ -31,3 +31,5 @@ parity SEM check: original 7.26 harbor 8.33
 [paired] solved only on original: 5 ['10807014', '10808007', '70807006', 'A0805002', 'D0807003']; only on Harbor: 0 []
 [paired] without Harbor run 1: solved only on original: 5; only on Harbor: 0
 [paired] whole-run exchanges giving a one-sided split at least 5-0: 2/20; all splits [(0, 5), (1, 3), (1, 3), (1, 3), (1, 4), (1, 4), (1, 5), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (2, 2), (3, 1), (3, 1), (3, 1), (4, 1), (4, 1), (5, 0), (5, 1)]
+[paired] leave-one-run-out gap (Harbor minus original): [-23.3, -10.8, -15.8, -8.3, -20.8, -20.8]; range [-23.3, -8.3]
+[paired] 90% task t half-width: 8.9 pts
