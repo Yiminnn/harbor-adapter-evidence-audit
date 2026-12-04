@@ -46,28 +46,27 @@ for i, (x, w, t, s) in enumerate(steps):
 
 # bracket from the record down to the four cards
 bx = 3.55 + 0.90  # centre of the parity box
-ax.plot([bx, bx], [ty - 0.02, 1.395], color="#B5462E", lw=0.8)
 ax.plot([0.05, W - 0.05], [1.395, 1.395], color="#B5462E", lw=0.8)
 ax.text(W / 2, 1.395, "what a pass leaves open: four audit questions, with the corpus or VitaBench answer",
         ha="center", va="center", fontsize=7.0, color="#B5462E", weight="bold",
         bbox=dict(fc="white", ec="none", pad=1.5))
 
 cards = [
-    ("Can the agent write\nwhat is graded?", "2 of 90", "adapters declare a separate verifier",
+    ("Can the agent write\nwhat is graded?", "2 of 90", "declare a separate verifier; rest: audit",
      "VitaBench draft #76: the agent could\nsupply the conversation the judge scores;\n#100 token-gates it, grades separately",
      "before use: audit every path\nthe grader reads", "validity"),
     ("Which tasks have an\naccepted reference?", "303/400", "tasks have one",
      "the other 97 are listed by ID with\nsuspected causes; agents solved 2 of\nthe 5 that were in the parity subset",
      "before use: classify the 97; report\nfull and verified-subset scores", "validity"),
     ("Does the LLM judge repeat,\nand apply the service rule?", "8 of 25", "verdicts changed",
-     "when unchanged runs were re-judged;\nan original-harness run that cancelled\nall four of its items still passed",
+     "when unchanged reference trajectories\nwere re-judged; an original-harness trial\nthat cancelled all four items still passed",
      "pilot: owner sets the rule; people\nre-adjudicate a sample", "measurement"),
     ("Could parity miss\na real gap?", r"$-$16.7 pts", "Harbor minus original, per task",
-     r"parity passes; 95% interval over tasks" "\n" r"[$-$27.4, $-$5.9]; whole-run $p$ = 0.30;" "\n" r"$-$8.3 without Harbor's 0/20 run",
+     r"95% interval over tasks, runs fixed:" "\n" r"[$-$27.4, $-$5.9]; whole-run $p$ = 0.30;" "\n" r"5$-$0 split in 2 of 20 run exchanges",
      "pilot: set a tolerance; paired\nper-task equivalence test", "measurement"),
 ]
 hue = {"validity": ("#FBEDE8", "#B5462E"), "measurement": ("#EAF0F8", "#2F5F98")}
-cw, gap, cy, ch = 1.6875, 0.07, 0.03, 1.27
+cw, gap, cy, ch = 1.6675, 0.07, 0.03, 1.27
 for i, (q, big, sub, detail, nxt, kind) in enumerate(cards):
     x = 0.05 + i * (cw + gap)
     fc, ec = hue[kind]
@@ -76,7 +75,7 @@ for i, (q, big, sub, detail, nxt, kind) in enumerate(cards):
     ax.text(x + 0.07, cy + ch - 0.17, q, fontsize=7.2, weight="bold", va="center", linespacing=1.05)
     ax.text(x + cw - 0.06, cy + ch - 0.06, f"Q{i + 1}", fontsize=6.3, color=ec, ha="right", va="top", weight="bold")
     ax.text(x + 0.07, cy + 0.775, big, fontsize=13, color=ec, weight="bold", va="center")
-    ax.text(x + 0.07, cy + 0.625, sub, fontsize=6.7, color=ec, va="center")
+    ax.text(x + 0.07, cy + 0.625, sub, fontsize=6.7, color=ec, va="center", linespacing=1.0)
     ax.text(x + 0.07, cy + 0.39, detail, fontsize=6.3, va="center", linespacing=1.1, color="0.15")
     ax.plot([x + 0.06, x + cw - 0.06], [cy + 0.195, cy + 0.195], color="0.8", lw=0.5)
     ax.text(x + 0.07, cy + 0.095, nxt, fontsize=6.2, va="center", linespacing=1.05, color="0.3", style="italic")

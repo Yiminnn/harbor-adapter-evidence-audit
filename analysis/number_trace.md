@@ -69,3 +69,9 @@ R = data/raw/vitabench_pr100_258d118/README.md (@258d118), S = data/raw/adapters
 | README LLM judge 17, of which 10 also pass a key (G2 or G3 = 20, G3-only 7) | G |
 | Whole-run permutation p = 0.30 | V [paired] |
 | 109 = Harbor-side comparisons (of 115) reporting both sizes | P [subset] |
+| r6: whole-run exchanges give a 5-0 one-sided split in 2 of 20 ("1 of 10 relabelings" in abstract) | V [paired] whole-run exchanges giving a one-sided split at least 5-0 |
+| r6: 4-0 without task 10807014 | V [paired] solved only on original list (10807014 is one of the 5) |
+| r6: whole-run permutation floor 0.10 = 2/C(6,3) | arithmetic |
+| r6: VitaBench task interval about +-11 points wide | (-5.9 - -27.4)/2 = 10.75 from V [paired] |
+| r6: Harbor too_many_errors 12 vs 7 | data/raw/vitabench_pr100_258d118/README.md:268-270 |
+| r6: one accepted in-store reference passed once in 13 attempts (task 10826134) | data/raw/vitabench_pr100_258d118/README.md:317-318 |

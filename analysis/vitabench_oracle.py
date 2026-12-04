@@ -146,3 +146,12 @@ if __name__ == "__main__":
     sh2 = [t for t in tids if any(r[t] for r in orig) and not any(r[t] for r in harb[1:])]
     print(f"[paired] without Harbor run 1: solved only on original: {len(sh2)}; only on Harbor: "
           f"{sum(1 for t in tids if any(r[t] for r in harb[1:]) and not any(r[t] for r in orig))}")
+    # whole-run exchange for the one-side-only split: relabel the six runs 3/3, count tasks solved only on one side
+    runs6 = orig + harb
+    def _split(a, b):
+        return (sum(1 for t in tids if any(r[t] for r in a) and not any(r[t] for r in b)),
+                sum(1 for t in tids if any(r[t] for r in b) and not any(r[t] for r in a)))
+    splits = [_split([runs6[i] for i in c], [runs6[i] for i in range(6) if i not in c]) for c in _comb(range(6), 3)]
+    ext = sum(1 for x, y in splits if max(x, y) - min(x, y) >= 5 and min(x, y) == 0)
+    print(f"[paired] whole-run exchanges giving a one-sided split at least 5-0: {ext}/{len(splits)}; all splits {sorted(splits)}")
+
